@@ -812,16 +812,18 @@
                 }, 2000);
             });
 
-            // =============================================================
-            // INTERACTIVE RSVP DEMO SUBMISSION
-            // =============================================================
-            const rsvpForm = document.getElementById('rsvp-form');
-            const rsvpSuccess = document.getElementById('rsvp-success');
-            const rsvpSummary = document.getElementById('rsvp-summary');
+// =============================================================
+// GOOGLE SHEETS RSVP SUBMISSION
+// =============================================================
+const rsvpForm = document.getElementById('rsvp-form');
+const rsvpSuccess = document.getElementById('rsvp-success');
+const rsvpSummary = document.getElementById('rsvp-summary');
 
-            rsvpForm.addEventListener('submit', async (e) => {
+rsvpForm.addEventListener('submit', async (e) => {
 
     e.preventDefault();
+
+    const submitBtn = rsvpForm.querySelector('button[type="submit"]');
 
     const name = document.getElementById('guest-name').value.trim();
     const status = document.getElementById('attendance').value;
@@ -835,12 +837,16 @@
         message: message
     };
 
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
     try {
 
-        const response = await fetch(
+        await fetch(
             "https://script.google.com/macros/s/AKfycbzckjimS_NfU5a87b7BmJJ3pGj0_0fJv1GeExjgGeUw_raxuzuH62hT_0MJiIi6uNn8/exec",
             {
                 method: "POST",
+                mode: "no-cors",
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -848,28 +854,23 @@
             }
         );
 
-        const result = await response.json();
+        rsvpSummary.textContent =
+            `${name} — ${status} (${seats} seat${seats > 1 ? 's' : ''}).`;
 
-        if (result.status === "success") {
+        rsvpSuccess.classList.remove('hidden');
 
-            rsvpSummary.textContent =
-                `${name} — ${status} (${seats} seat${seats > 1 ? 's' : ''}).`;
-
-            rsvpSuccess.classList.remove('hidden');
-
-            rsvpForm.reset();
-
-        } else {
-
-            alert("May error sa pag-save ng RSVP.");
-
-        }
+        rsvpForm.reset();
 
     } catch (err) {
 
         console.error(err);
 
         alert("Connection error. Pakisubukan ulit.");
+
+    } finally {
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirm My RSVP";
 
     }
 
