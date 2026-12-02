@@ -511,33 +511,38 @@
 
                 <form id="rsvp-form" class="space-y-4">
                     <div>
-                        <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Full Name</label>
+                        <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Full Name *</label>
                         <input id="guest-name" type="text" required placeholder="e.g., Juan Dela Cruz" class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage">
+                    </div>
+
+                    <div>
+                        <label for="guest-email" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Email Address *</label>
+                        <input id="guest-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="attendance" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Will You Attend?</label>
+                            <label for="attendance" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Will You Attend? *</label>
                             <select id="attendance" class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage">
                                 <option value="Joyfully Accepts">Joyfully Accepts</option>
                                 <option value="Regretfully Declines">Regretfully Declines</option>
                             </select>
                         </div>
                         <div>
-                            <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Reserved Seats</label>
+                            <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Guests</label>
                             <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage">
-                                <option value="1">1 Guest</option>
-                                <option value="2">2 Guests</option>
+                                <option value="1">1 Guest (Just Me)</option>
+                                <option value="2">2 Guests (Couple)</option>
                             </select>
                         </div>
                     </div>
 
                     <div>
-                        <label for="guest-message" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Wishes for the Couple (Optional)</label>
-                        <textarea id="guest-message" rows="3" placeholder="Write a sweet note or dietary restriction..." class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage"></textarea>
+                        <label for="guest-notes" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Notes (Dietary Requirements, Wishes, or Song Request)</label>
+                        <textarea id="guest-notes" rows="3" placeholder="Dietary requirements, wishes for the couple, or a song request..." class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-garden-sage hover:bg-garden-sageDark text-white font-semibold text-sm uppercase tracking-wider shadow-md transition-all">
+                    <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-garden-sage hover:bg-garden-sageDark text-white font-semibold text-sm uppercase tracking-wider shadow-md transition-all disabled:opacity-60 disabled:cursor-not-allowed">
                         Confirm My RSVP
                     </button>
                 </form>
@@ -812,71 +817,65 @@
                 }, 2000);
             });
 
-// =============================================================
-// GOOGLE SHEETS RSVP SUBMISSION
-// =============================================================
-const rsvpForm = document.getElementById('rsvp-form');
-const rsvpSuccess = document.getElementById('rsvp-success');
-const rsvpSummary = document.getElementById('rsvp-summary');
+            // =============================================================
+            // GOOGLE SHEETS RSVP SUBMISSION (STANDARDIZED PAYLOAD)
+            // =============================================================
+            const rsvpForm = document.getElementById('rsvp-form');
+            const rsvpSuccess = document.getElementById('rsvp-success');
+            const rsvpSummary = document.getElementById('rsvp-summary');
 
-rsvpForm.addEventListener('submit', async (e) => {
+            rsvpForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
 
-    e.preventDefault();
+                const submitBtn = rsvpForm.querySelector('button[type="submit"]');
 
-    const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+                const name = document.getElementById('guest-name').value.trim();
+                const email = document.getElementById('guest-email').value.trim();
+                const guests = document.getElementById('guest-count').value;
+                const attendance = document.getElementById('attendance').value;
+                const notes = document.getElementById('guest-notes').value.trim();
 
-    const name = document.getElementById('guest-name').value.trim();
-    const status = document.getElementById('attendance').value;
-    const seats = document.getElementById('guest-count').value;
-    const message = document.getElementById('guest-message').value.trim();
+                const payload = {
+                    client: "Miguel & Isabella",
+                    name,
+                    email,
+                    guests,
+                    attendance,
+                    notes,
+                    submittedAt: new Date().toISOString()
+                };
 
-    const data = {
-        client: "Miguel & Isabella",
-        name: name,
-        attendance: status,
-        seats: seats,
-        message: message,
-        submittedAt: new Date().toISOString()
-    };
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Submitting...";
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting...";
+                try {
+                    await fetch(
+                        "https://script.google.com/macros/s/AKfycbwDjdSZcWQsw9dYsLfCVF-zkzVgUin7xaWlpB_0IQHnVyml201VobDK3oHxT1utcsHVQw/exec",
+                        {
+                            method: "POST",
+                            mode: "no-cors",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(payload)
+                        }
+                    );
 
-    try {
+                    rsvpSummary.textContent =
+                        attendance === 'Joyfully Accepts'
+                            ? `${name} (${email}) — Joyfully Accepts (${guests} ${guests === '1' ? 'Guest' : 'Guests'})`
+                            : `${name} (${email}) — Regretfully Declines`;
 
-        await fetch(
-            "https://script.google.com/macros/s/AKfycbwDjdSZcWQsw9dYsLfCVF-zkzVgUin7xaWlpB_0IQHnVyml201VobDK3oHxT1utcsHVQw/exec",
-            {
-                method: "POST",
-                mode: "no-cors",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(data)
-            }
-        );
-
-        rsvpSummary.textContent =
-            `${name} — ${status} (${seats} seat${seats > 1 ? 's' : ''}).`;
-
-        rsvpSuccess.classList.remove('hidden');
-
-        rsvpForm.reset();
-
-    } catch (err) {
-
-        console.error(err);
-
-        alert("Connection error. Pakisubukan ulit.");
-
-    } finally {
-
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Confirm My RSVP";
-
-    }
-
-});
+                    rsvpSuccess.classList.remove('hidden');
+                    rsvpForm.reset();
+                } catch (err) {
+                    console.error(err);
+                    alert("Connection error. Pakisubukan ulit.");
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Confirm My RSVP";
+                }
+            });
         });
     </script>
 </body>
