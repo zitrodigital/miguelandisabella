@@ -831,10 +831,12 @@ rsvpForm.addEventListener('submit', async (e) => {
     const message = document.getElementById('guest-message').value.trim();
 
     const data = {
+        client: "Miguel & Isabella",
         name: name,
         attendance: status,
         seats: seats,
-        message: message
+        message: message,
+        submittedAt: new Date().toISOString()
     };
 
     submitBtn.disabled = true;
