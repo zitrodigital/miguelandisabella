@@ -121,7 +121,7 @@
          1. INTERACTIVE ENVELOPE OPENING OVERLAY (Wax Seal)
     ========================================================== -->
     <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-[#EAE6DC] via-[#F5F2EA] to-[#E2DDD1] px-4">
-        
+
         <svg class="w-44 h-44 text-garden-sage/20 absolute top-0 left-0 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
             <path d="M10,10 C60,15 110,55 130,115 C75,105 25,65 10,10 Z"/>
             <path d="M35,5 C85,5 140,35 165,85 C115,80 65,45 35,5 Z" opacity="0.6"/>
@@ -138,7 +138,7 @@
 
             <!-- Envelope Body -->
             <div class="relative mx-auto w-full aspect-[4/3] max-w-[360px] rounded-2xl bg-[#FBF9F4] border border-[#D8D0C1] shadow-2xl overflow-hidden flex flex-col items-center justify-center p-6">
-                
+
                 <!-- Inner Invitation Preview Card -->
                 <div class="envelope-card relative z-10 w-full h-full rounded-xl bg-white border border-garden-gold/30 flex flex-col items-center justify-center p-5 shadow-xs">
                     <span class="text-[10px] uppercase tracking-[0.25em] text-garden-muted mb-1">The Wedding Of</span>
@@ -360,7 +360,7 @@
                         </p>
                     </div>
                     <div class="mt-6">
-                        <a id="ceremony-map-link" href="https://maps.google.com/?q=Chapel+on+the+Hill+Batulao" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-garden-sage hover:bg-garden-sageDark text-white text-xs font-semibold uppercase tracking-wider transition-colors">
+                        <a id="ceremony-map-link" href="https://maps.google.com/?q=Chapel+on+the+Hill+Batulao" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-garden-sage hover:bg-garden-sageDark text-white text-xs font-semibold uppercase tracking-wider transition-colors">
                             <span>Open in Google Maps &#8599;</span>
                         </a>
                     </div>
@@ -379,7 +379,7 @@
                         </p>
                     </div>
                     <div class="mt-6">
-                        <a id="reception-map-link" href="https://maps.google.com/?q=Narra+Hill+Tagaytay" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-garden-sage hover:bg-garden-sageDark text-white text-xs font-semibold uppercase tracking-wider transition-colors">
+                        <a id="reception-map-link" href="https://maps.google.com/?q=Narra+Hill+Tagaytay" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer-when-downgrade" class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-garden-sage hover:bg-garden-sageDark text-white text-xs font-semibold uppercase tracking-wider transition-colors">
                             <span>Open in Google Maps &#8599;</span>
                         </a>
                     </div>
@@ -478,7 +478,7 @@
     ========================================================== -->
     <section id="rsvp" class="py-16 sm:py-24 px-4 paper-texture">
         <div class="max-w-2xl mx-auto">
-            
+
             <!-- Gift Guide Card -->
             <div class="bg-white rounded-3xl p-7 border border-garden-sage/15 shadow-xs text-center mb-10">
                 <span class="text-xs uppercase tracking-[0.25em] text-garden-gold font-semibold">Note on Gifts</span>
@@ -510,37 +510,40 @@
                 </div>
 
                 <form id="rsvp-form" class="space-y-4">
-                    <div>
-                        <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Full Name *</label>
-                        <input id="guest-name" type="text" required placeholder="e.g., Juan Dela Cruz" class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage">
-                    </div>
-
-                    <div>
-                        <label for="guest-email" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Email Address *</label>
-                        <input id="guest-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Full Name *</label>
+                            <input id="guest-name" type="text" required placeholder="e.g., Juan Dela Cruz" class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage">
+                        </div>
+                        <div>
+                            <label for="guest-email" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Email Address *</label>
+                            <input id="guest-email" type="email" required placeholder="e.g., juan@gmail.com" class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage">
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="attendance" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Will You Attend? *</label>
+                            <label for="attendance" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Will You Attend?</label>
                             <select id="attendance" class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage">
                                 <option value="Joyfully Accepts">Joyfully Accepts</option>
                                 <option value="Regretfully Declines">Regretfully Declines</option>
                             </select>
                         </div>
                         <div>
-                            <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Guests</label>
+                            <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Reserved Seats</label>
                             <select id="guest-count" class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage">
-                                <option value="1">1 Guest (Just Me)</option>
-                                <option value="2">2 Guests (Couple)</option>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
                             </select>
                         </div>
                     </div>
 
                     <div>
-                        <label for="guest-notes" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Notes (Dietary Requirements, Wishes, or Song Request)</label>
-                        <textarea id="guest-notes" rows="3" placeholder="Dietary requirements, wishes for the couple, or a song request..." class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage"></textarea>
+                        <label for="guest-message" class="block text-xs font-semibold uppercase tracking-wider text-garden-charcoal mb-1.5">Wishes for the Couple (Optional)</label>
+                        <textarea id="guest-message" rows="3" placeholder="Write a sweet note or dietary restriction..." class="w-full px-4 py-3 rounded-xl bg-garden-cream/60 border border-garden-sage/20 text-sm focus:outline-none focus:border-garden-sage"></textarea>
                     </div>
+
+                    <p id="rsvp-error" class="hidden text-center text-xs text-[#9E6862] font-medium"></p>
 
                     <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-garden-sage hover:bg-garden-sageDark text-white font-semibold text-sm uppercase tracking-wider shadow-md transition-all disabled:opacity-60 disabled:cursor-not-allowed">
                         Confirm My RSVP
@@ -551,6 +554,9 @@
                 <div id="rsvp-success" class="hidden mt-5 p-4 rounded-2xl bg-garden-sageLight border border-garden-sage/30 text-center">
                     <p class="font-serif text-xl font-semibold text-garden-sage">Thank you for confirming!</p>
                     <p id="rsvp-summary" class="text-xs text-garden-charcoal mt-1"></p>
+                    <button type="button" id="update-rsvp-btn" class="mt-3 text-[11px] font-semibold uppercase tracking-wider text-garden-sage underline underline-offset-4 hover:text-garden-sageDark">
+                        Update Response
+                    </button>
                 </div>
             </div>
 
@@ -565,7 +571,7 @@
         <p class="font-serif italic text-sm text-garden-cream/80 mt-1">#MiguelAndIsabella2026</p>
         <div class="w-12 h-[1px] bg-garden-gold/50 mx-auto my-5"></div>
         <p class="text-[11px] tracking-wider uppercase text-garden-cream/70">
-            Crafted by <span class="text-[#DFC178] font-semibold">Zitro Digital Solutions</span> &bull; Custom Wedding Websites &amp; Invitations
+            Designed and Developed by <span class="text-[#DFC178] font-semibold">Zitro Digital</span> &bull; Custom Wedding Websites &amp; Invitations
         </p>
     </footer>
 
@@ -591,8 +597,6 @@
             },
 
             // 3. Dedicated Audio Folder (audio/)
-            // Ilagay ang .mp3 sa audio/ folder. Kapag wala pang file o nag-error,
-            // awtomatikong gagamitin ang built-in gentle piano melody!
             music: {
                 audioFile: "audio/wedding-song.mp3",
                 volume: 0.45
@@ -612,8 +616,12 @@
                 mapUrl: "https://maps.google.com/?q=Narra+Hill+Tagaytay"
             },
 
-            // 5. Gift Account Number (for Copy Button)
-            giftAccountNumber: "0917-000-2026"
+            // 5. Gift Account Display & Copy Value
+            giftAccountLabel: "0917-000-2026 (Miguel Mendoza)",
+            giftAccountNumber: "0917-000-2026",
+
+            // 6. Standardized Google Apps Script Web App URL
+            rsvpScriptUrl: "https://script.google.com/macros/s/AKfycbwDjdSZcWQsw9dYsLfCVF-zkzVgUin7xaWlpB_0IQHnVyml201VobDK3oHxT1utcsHVQw/exec"
         };
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -638,6 +646,11 @@
             document.getElementById('reception-time').textContent = WEDDING_CONFIG.reception.time;
             document.getElementById('reception-address').textContent = WEDDING_CONFIG.reception.address;
             document.getElementById('reception-map-link').href = WEDDING_CONFIG.reception.mapUrl;
+
+            const giftAccountEl = document.getElementById('gift-account-text');
+            if (giftAccountEl && WEDDING_CONFIG.giftAccountLabel) {
+                giftAccountEl.textContent = WEDDING_CONFIG.giftAccountLabel;
+            }
 
             // =============================================================
             // AUDIO SYSTEM: Plays custom MP3 from audio/ folder first,
@@ -729,7 +742,6 @@
                             setMusicUI(true);
                         })
                         .catch(() => {
-                            // If MP3 file is missing in audio/ folder, seamlessly switch to built-in piano
                             useFallbackSynth = true;
                             startSynthFallback();
                             setMusicUI(true);
@@ -741,7 +753,7 @@
             }
 
             function stopMusic() {
-                if (!useFallbackSynth) {
+                if (!useFallbackSynth && audioPlayer.src) {
                     audioPlayer.pause();
                 }
                 if (melodyTimer) {
@@ -818,63 +830,89 @@
             });
 
             // =============================================================
-            // GOOGLE SHEETS RSVP SUBMISSION (STANDARDIZED PAYLOAD)
+            // GOOGLE SHEETS RSVP SUBMISSION (STANDARDIZED FORMAT)
+            // Headers: Timestamp | Name | Email | Guests | Attendance | Notes
             // =============================================================
+            function formatReadableTimestamp(date = new Date()) {
+                return date.toLocaleString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true
+                });
+            }
+
             const rsvpForm = document.getElementById('rsvp-form');
             const rsvpSuccess = document.getElementById('rsvp-success');
             const rsvpSummary = document.getElementById('rsvp-summary');
+            const rsvpError = document.getElementById('rsvp-error');
+            const updateRsvpBtn = document.getElementById('update-rsvp-btn');
 
             rsvpForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
+                rsvpError.classList.add('hidden');
+                rsvpError.textContent = '';
 
                 const submitBtn = rsvpForm.querySelector('button[type="submit"]');
-
                 const name = document.getElementById('guest-name').value.trim();
                 const email = document.getElementById('guest-email').value.trim();
-                const guests = document.getElementById('guest-count').value;
-                const attendance = document.getElementById('attendance').value;
-                const notes = document.getElementById('guest-notes').value.trim();
+                const status = document.getElementById('attendance').value;
+                const seats = document.getElementById('guest-count').value;
+                const message = document.getElementById('guest-message').value.trim();
+                const timestamp = formatReadableTimestamp(new Date());
 
                 const payload = {
                     client: "Miguel & Isabella",
+                    timestamp,
+                    Timestamp: timestamp,
                     name,
+                    Name: name,
                     email,
-                    guests,
-                    attendance,
-                    notes,
-                    submittedAt: new Date().toISOString()
+                    Email: email,
+                    guests: seats,
+                    Guests: seats,
+                    seats,
+                    attendance: status,
+                    Attendance: status,
+                    notes: message,
+                    Notes: message,
+                    message,
+                    submittedAt: timestamp
                 };
 
                 submitBtn.disabled = true;
                 submitBtn.textContent = "Submitting...";
 
                 try {
-                    await fetch(
-                        "https://script.google.com/macros/s/AKfycbwDjdSZcWQsw9dYsLfCVF-zkzVgUin7xaWlpB_0IQHnVyml201VobDK3oHxT1utcsHVQw/exec",
-                        {
-                            method: "POST",
-                            mode: "no-cors",
-                            headers: {
-                                "Content-Type": "application/json"
-                            },
-                            body: JSON.stringify(payload)
-                        }
-                    );
+                    await fetch(WEDDING_CONFIG.rsvpScriptUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(payload)
+                    });
 
                     rsvpSummary.textContent =
-                        attendance === 'Joyfully Accepts'
-                            ? `${name} (${email}) — Joyfully Accepts (${guests} ${guests === '1' ? 'Guest' : 'Guests'})`
-                            : `${name} (${email}) — Regretfully Declines`;
+                        `${name} (${email}) — ${status} (${seats} seat${Number(seats) > 1 ? 's' : ''}).`;
 
                     rsvpSuccess.classList.remove('hidden');
                     rsvpForm.reset();
                 } catch (err) {
                     console.error(err);
-                    alert("Connection error. Pakisubukan ulit.");
+                    rsvpError.textContent = "Connection error. Pakisubukan ulit.";
+                    rsvpError.classList.remove('hidden');
                 } finally {
                     submitBtn.disabled = false;
                     submitBtn.textContent = "Confirm My RSVP";
                 }
+            });
+
+            updateRsvpBtn.addEventListener('click', () => {
+                rsvpSuccess.classList.add('hidden');
+                document.getElementById('guest-name').focus();
             });
         });
     </script>
